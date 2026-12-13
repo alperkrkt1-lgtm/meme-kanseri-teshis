@@ -6,7 +6,7 @@
 - **Seçilen model:** L1 düzenlileştirmeli Lojistik Regresyon (C = 1, `class_weight="balanced"`) + standartlaştırma
 - **Test sonuçları (114 örnek):** Doğruluk %97,4 · Duyarlılık (kötü huylu) %95,2 · Kesinlik %97,6 · ROC-AUC 0,996
 - **Arayüz:** Streamlit web uygulaması
-- **Rapor:** [`rapor/YAZ332_Proje_Raporu.pdf`](rapor/YAZ332_Proje_Raporu.pdf)
+- **Rapor:** [`YAZ332_Proje_Raporu.pdf`](YAZ332_Proje_Raporu.pdf)
 
 > ⚠️ Eğitim amaçlı bir projedir; klinik tanı aracı olarak kullanılamaz.
 
@@ -15,11 +15,11 @@
 Python 3.11 veya üstü gerekir.
 
 ```bash
-git clone <BU_DEPONUN_LINKI>
+git clone https://github.com/alperkrkt1-lgtm/meme-kanseri-teshis.git
 cd meme-kanseri-teshis
 
 python -m venv .venv
-# Windows:   .venv\Scripts\activate
+# Windows:     .venv\Scripts\activate
 # macOS/Linux: source .venv/bin/activate
 
 pip install -r requirements.txt
@@ -47,16 +47,17 @@ Eğitilmiş model `model/model.joblib` olarak depoda hazır durur. Analizi ve e�
 python train.py
 ```
 
-Bu betik `figures/` klasöründeki tüm grafikleri (EDA, model karşılaştırma, ROC, karışıklık matrisi vb.) ve `model/` klasöründeki sonuç tablolarını yeniden üretir.
+Bu betik tüm grafikleri (EDA, model karşılaştırma, ROC, karışıklık matrisi vb.) `figures/` klasörüne, sonuç tablolarını `model/` klasörüne yeniden üretir.
 
-## Depo yapısı
+## Depo içeriği
 
-```
-app.py                  Streamlit arayüzü
-train.py                EDA + model karşılaştırma + hiperparametre ayarı + değerlendirme
-requirements.txt        Bağımlılıklar
-model/model.joblib      Eğitilmiş model
-model/*.csv, *.json     Çapraz doğrulama ve test sonuçları, veri istatistikleri
-figures/                Raporda kullanılan grafikler
-rapor/                  Proje raporu (PDF)
-```
+| Dosya | Açıklama |
+|---|---|
+| `app.py` | Streamlit arayüzü |
+| `train.py` | EDA + model karşılaştırma + hiperparametre ayarı + değerlendirme |
+| `requirements.txt` | Bağımlılıklar |
+| `model/model.joblib` | Eğitilmiş model |
+| `model/*.csv`, `model/*.json` | Çapraz doğrulama ve test sonuçları, veri istatistikleri |
+| `01_…png` – `11_…png` | Raporda kullanılan grafikler |
+| `YAZ332_Proje_Raporu.pdf` | Proje raporu |
+| `rapor.md` | Raporun kaynak metni |
